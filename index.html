@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Newspaper</title>
+    <meta name="description" content="The Newspaper — a creative, interactive front page." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar" role="banner">
+      <div class="topbar__inner">
+        <div class="topbar__left">
+          <span class="badge" aria-hidden="true">EXTRA</span>
+          <span class="topbar__meta" id="todayMeta">—</span>
+        </div>
+      </div>
+      <div class="ticker" role="region" aria-label="Breaking news">
+        <div class="ticker__label">BREAKING</div>
+        <div class="ticker__track" aria-live="polite">
+          <div class="ticker__marquee" id="tickerMarquee">Loading headlines…</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="masthead" role="presentation">
+      <div class="masthead__rule"></div>
+      <div class="masthead__inner">
+        <div class="masthead__kicker">Independent · Daily · Everywhere</div>
+        <h1 class="masthead__title">
+          <span class="masthead__titleTop">THE</span>
+          <span class="masthead__titleMain">Newspaper</span>
+        </h1>
+        <div class="masthead__sub">
+          <span id="issueLine">Issue —</span>
+          <span class="dot" aria-hidden="true">•</span>
+          <span>Truth in columns, joy in margins</span>
+        </div>
+      </div>
+      <div class="masthead__rule"></div>
+    </div>
+
+    <main id="main" class="page" role="main">
+      <section class="controls" aria-label="Controls">
+        <div class="controls__search">
+          <label class="sr-only" for="searchInput">Search articles</label>
+          <input id="searchInput" class="input" type="search" placeholder="Search the front page…" autocomplete="off" />
+        </div>
+
+        <div class="controls__tabs" role="tablist" aria-label="Sections">
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-category="All">
+            All
+          </button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-category="World">World</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-category="City">City</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-category="Tech">Tech</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-category="Culture">Culture</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-category="Sports">Sports</button>
+        </div>
+      </section>
+
+      <section class="frontpage" aria-label="Front page">
+        <aside class="rail" aria-label="Today on the wire">
+          <h2 class="rail__title">Today on the wire</h2>
+          <ol class="rail__list" id="wireList"></ol>
+        </aside>
+
+        <section class="grid" aria-label="Articles">
+          <article class="hero" id="heroCard" aria-label="Lead story"></article>
+          <div class="cards" id="cardsGrid" aria-label="More stories"></div>
+        </section>
+      </section>
+
+      <section class="footerline" aria-label="Bottom line">
+        <div class="footerline__left">
+          <span class="footerline__label">Letters to the Readers</span>
+          <span class="footerline__text">We are here. To connect you with world.</span>
+        </div>
+        <div class="footerline__right">
+          <span class="footerline__label">Tip line</span>
+          <span class="footerline__text">news@the-newspaper.local</span>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="modal" id="articleModal" aria-label="Article">
+      <form method="dialog" class="modal__chrome">
+        <button class="modal__close" value="close" aria-label="Close">✕</button>
+      </form>
+      <article class="modal__content" id="modalContent"></article>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
